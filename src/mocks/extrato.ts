@@ -1,5 +1,8 @@
 import { ItemExtrato } from "@/contracts/extrato";
 
+// export const lancamentosRecentes: ItemExtrato[] = [];
+// export const lancamentosFuturos: ItemExtrato[] = [];
+
 export const lancamentosRecentes: ItemExtrato[] = [
   {
     id: "rec-001",

@@ -5,7 +5,7 @@ import ExtratoCard from "@/components/ExtratoCard";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50 max-w-md mx-auto">
+    <div className="page-container">
       <Header />
       <BalanceCards />
       <ShortcutCarousel />

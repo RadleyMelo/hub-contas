@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ExtratoResponse, ItemExtrato } from "@/contracts/extrato";
 import ExtratoSkeleton from "./ExtratoSkeleton";
 import ExtratoError from "./ExtratoError";
+import ExtratoEmpty from "./ExtratoEmpty";
 
 type Tab = "recentes" | "futuro";
 
@@ -145,31 +146,23 @@ export default function ExtratoCard() {
   };
 
   return (
-    <div className="bg-white rounded-t-xl shadow-sm border border-gray-100 min-h-screen">
-      <div className="sticky top-0 z-10 bg-white rounded-t-xl border-b border-gray-100">
-        <div className="px-4 pt-4 pb-2">
-          <h2 className="text-lg font-bold text-gray-900">Lançamentos</h2>
+    <div className="extrato-card">
+      <div className="extrato-sticky">
+        <div className="extrato-title">
+          <h2>Lançamentos</h2>
         </div>
 
         {!loading && !error && (
-          <div className="flex">
+          <div className="extrato-tabs">
             <button
               onClick={() => setActiveTab("recentes")}
-              className={`flex-1 py-3 text-sm font-semibold text-center transition ${
-                activeTab === "recentes"
-                  ? "text-gray-900 border-b-2 border-gray-900"
-                  : "text-gray-400"
-              }`}
+              className={`tab-btn ${activeTab === "recentes" ? "tab-btn-active" : ""}`}
             >
               Recentes
             </button>
             <button
               onClick={() => setActiveTab("futuro")}
-              className={`flex-1 py-3 text-sm font-semibold text-center transition ${
-                activeTab === "futuro"
-                  ? "text-gray-900 border-b-2 border-gray-900"
-                  : "text-gray-400"
-              }`}
+              className={`tab-btn ${activeTab === "futuro" ? "tab-btn-active" : ""}`}
             >
               Futuros
             </button>
@@ -188,31 +181,23 @@ export default function ExtratoCard() {
 
       {!error && !loading && (
         <>
-          <div className="divide-y divide-gray-50">
-            {currentTab.items.length === 0 && (
-              <div className="py-8 text-center text-gray-400 text-sm">
-                Nenhum lançamento encontrado
-              </div>
-            )}
+          <div className="extrato-list">
+            {currentTab.items.length === 0 && <ExtratoEmpty />}
 
             {currentTab.items.map((item) => (
-              <div key={item.id} className="flex items-center gap-3 px-4 py-3">
-                <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-lg shrink-0">
+              <div key={item.id} className="extrato-item">
+                <div className="item-icon">
                   {getCategoryIcon(item.categoria)}
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-900 truncate">
+                <div className="item-info">
+                  <p className="item-descricao">
                     {item.descricao}
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="item-data">
                     {formatDate(item.data)} · {item.metodoPagamento}
                   </p>
                 </div>
-                <span
-                  className={`text-sm font-semibold whitespace-nowrap ${
-                    item.tipo === "credito" ? "text-green-600" : "text-gray-900"
-                  }`}
-                >
+                <span className={`item-valor ${item.tipo === "credito" ? "item-valor-credito" : "item-valor-debito"}`}>
                   {item.tipo === "credito" ? "+" : "-"} R$ {formatCurrency(item.valor)}
                 </span>
               </div>
@@ -220,8 +205,8 @@ export default function ExtratoCard() {
           </div>
 
           {currentTab.hasMore && (
-            <div ref={sentinelRef} className="flex justify-center py-6">
-              <div className="w-5 h-5 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
+            <div ref={sentinelRef} className="spinner-container">
+              <div className="spinner" />
             </div>
           )}
         </>

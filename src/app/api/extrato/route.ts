@@ -19,12 +19,15 @@ function paginar(
 }
 
 export async function GET(request: NextRequest) {
-  if (SIMULAR_ERRO && Math.random() < 0.5) {
-    return NextResponse.json(
-      { error: "Erro interno do servidor" },
-      { status: 500 }
-    );
-  }
+  // Simula latência alta (2 segundos)
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+
+  // if (SIMULAR_ERRO && Math.random() < 0.5) {
+  //   return NextResponse.json(
+  //     { error: "Erro interno do servidor" },
+  //     { status: 500 }
+  //   );
+  // }
 
   const { searchParams } = request.nextUrl;
 

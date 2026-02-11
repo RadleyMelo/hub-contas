@@ -1,0 +1,553 @@
+/* Reset Tailwind-style */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: inherit;
+}
+
+/* ========================================
+   Page Container
+   ======================================== */
+.page-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+  max-width: 448px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.header-logo {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.header-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background-color: #1f2937;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.header-btn:hover {
+  background-color: #374151;
+}
+
+/* ========================================
+   Balance Cards
+   ======================================== */
+.balance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 16px;
+}
+
+.balance-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+}
+
+.balance-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.balance-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.balance-icon-purple {
+  background-color: #f3e8ff;
+}
+
+.balance-icon-blue {
+  background-color: #dbeafe;
+}
+
+.balance-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.balance-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.balance-sub {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.balance-sub-green {
+  color: #16a34a;
+}
+
+.balance-sub-gray {
+  color: #9ca3af;
+}
+
+/* ========================================
+   Shortcut Carousel
+   ======================================== */
+.shortcuts-wrapper {
+  padding: 0 16px 16px;
+}
+
+.shortcuts-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+  padding: 16px;
+}
+
+.shortcuts-list {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.shortcut-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 60px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.shortcut-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.shortcut-btn:hover .shortcut-icon {
+  transform: scale(1.05);
+}
+
+.shortcut-icon-green {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.shortcut-icon-purple {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+}
+
+.shortcut-icon-blue {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.shortcut-icon-orange {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.shortcut-icon-teal {
+  background-color: #ccfbf1;
+  color: #0f766e;
+}
+
+.shortcut-icon-red {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.shortcut-label {
+  font-size: 11px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+/* ========================================
+   Extrato Card
+   ======================================== */
+.extrato-card {
+  background-color: #ffffff;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f3f4f6;
+  padding-bottom: 20px;
+  min-height: 100vh;
+}
+
+.extrato-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #ffffff;
+  border-radius: 12px 12px 0 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.extrato-title {
+  padding: 16px 16px 8px;
+}
+
+.extrato-title h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ========================================
+   Tabs
+   ======================================== */
+.extrato-tabs {
+  display: flex;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-btn-active {
+  color: #111827;
+  border-bottom-color: #111827;
+}
+
+/* ========================================
+   Extrato List
+   ======================================== */
+.extrato-list>*:not(:first-child) {
+  border-top: 1px solid #f9fafb;
+}
+
+.extrato-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-descricao {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-data {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.item-valor {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.item-valor-credito {
+  color: #16a34a;
+}
+
+.item-valor-debito {
+  color: #111827;
+}
+
+/* ========================================
+   Empty State
+   ======================================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.empty-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.empty-description {
+  font-size: 14px;
+  color: #9ca3af;
+  max-width: 280px;
+}
+
+/* Mantém compatibilidade com estilo antigo */
+.extrato-empty {
+  padding: 32px 0;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* ========================================
+   Spinner
+   ======================================== */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-top-color: #4b5563;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   Skeleton Loading
+   ======================================== */
+.skeleton-tabs {
+  display: flex;
+  padding: 0 16px 12px;
+  gap: 16px;
+}
+
+.skeleton-tab {
+  height: 16px;
+  width: 80px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton-tab:nth-child(2) {
+  background-color: #f3f4f6;
+}
+
+.skeleton-list>*:not(:first-child) {
+  border-top: 1px solid #f9fafb;
+}
+
+.skeleton-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e5e7eb;
+  flex-shrink: 0;
+}
+
+.skeleton-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-line-lg {
+  height: 14px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  width: 75%;
+}
+
+.skeleton-line-sm {
+  height: 10px;
+  background-color: #f3f4f6;
+  border-radius: 4px;
+  width: 50%;
+}
+
+.skeleton-value {
+  height: 14px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  width: 64px;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ========================================
+   Error State
+   ======================================== */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+}
+
+.error-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #fef2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.error-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.error-msg {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.error-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  background-color: #111827;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.error-btn:hover {
+  background-color: #1f2937;
+}
+
+/* ========================================
+   Scrollbar Hide (carousel)
+   ======================================== */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
