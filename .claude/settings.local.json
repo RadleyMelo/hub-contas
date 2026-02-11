@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next build:*)",
+      "Bash(gh auth status:*)",
+      "Bash(winget install:*)",
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(powershell.exe -Command \"Invoke-WebRequest -Uri ''https://github.com/cli/cli/releases/download/v2.67.0/gh_2.67.0_windows_amd64.msi'' -OutFile ''$env:TEMP\\\\gh_installer.msi''; Start-Process msiexec.exe -ArgumentList ''/i'', ''$env:TEMP\\\\gh_installer.msi'', ''/quiet'', ''/norestart'' -Wait\")",
+      "Bash(curl:*)",
+      "Bash(git remote add:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: mobile-first home screen with extrato infinite scroll\n\n- Header, BalanceCards, ShortcutCarousel and ExtratoCard components\n- Paginated API for extrato with recentes/futuros sections\n- Infinite scroll with IntersectionObserver on transactions list\n- Sticky header for Lançamentos section on scroll\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push:*)"
+    ]
+  }
+}

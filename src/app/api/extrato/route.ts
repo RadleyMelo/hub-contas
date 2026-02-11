@@ -4,6 +4,9 @@ import { ExtratoResponse, ItemExtrato, SecaoExtrato } from "@/contracts/extrato"
 
 const ITEMS_POR_PAGINA = 10;
 
+// Simula erro aleatório para testes (50% de chance)
+const SIMULAR_ERRO = true;
+
 function paginar(
   items: ItemExtrato[],
   pagina: number
@@ -16,6 +19,13 @@ function paginar(
 }
 
 export async function GET(request: NextRequest) {
+  if (SIMULAR_ERRO && Math.random() < 0.5) {
+    return NextResponse.json(
+      { error: "Erro interno do servidor" },
+      { status: 500 }
+    );
+  }
+
   const { searchParams } = request.nextUrl;
 
   const paginaRecentes = Number(searchParams.get("paginaRecentes")) || 1;
