@@ -26,7 +26,17 @@ export default function ExtratoCard() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const recentesPanelRef = useRef<HTMLDivElement>(null);
+  const futuroPanelRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const scrollPositions = useRef<Record<Tab, number>>({
+    recentes: 0,
+    futuro: 0,
+  });
+  const activeTabRef = useRef<Tab>("recentes");
 
   const fetchPage = useCallback(async (tab: Tab, page: number) => {
     const paramKey = tab === "recentes" ? "paginaRecentes" : "paginaFuturo";
@@ -40,11 +50,13 @@ export default function ExtratoCard() {
   const loadInitial = useCallback(async () => {
     setLoading(true);
     setError(false);
+
     try {
       const [recentes, futuro] = await Promise.all([
         fetchPage("recentes", 1),
         fetchPage("futuro", 1),
       ]);
+
       setTabs({
         recentes: {
           items: recentes?.items ?? [],
@@ -68,6 +80,16 @@ export default function ExtratoCard() {
     loadInitial();
   }, [loadInitial]);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      console.log(`Scroll: ${window.scrollY.toFixed(0)} / Max: ${maxScroll}`);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const handleRetry = () => {
     if (retryCount < MAX_RETRIES) {
       setRetryCount((prev) => prev + 1);
@@ -80,9 +102,11 @@ export default function ExtratoCard() {
     if (!tab.hasMore || loadingMore) return;
 
     setLoadingMore(true);
+
     try {
       const nextPage = tab.currentPage + 1;
       const secao = await fetchPage(activeTab, nextPage);
+
       if (secao) {
         setTabs((prev) => ({
           ...prev,
@@ -94,7 +118,6 @@ export default function ExtratoCard() {
         }));
       }
     } catch {
-      // Silently fail on infinite scroll errors
     } finally {
       setLoadingMore(false);
     }
@@ -117,15 +140,73 @@ export default function ExtratoCard() {
     return () => observer.disconnect();
   }, [loadMore]);
 
-  const currentTab = tabs[activeTab];
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    const panel = activeTab === "recentes"
+      ? recentesPanelRef.current
+      : futuroPanelRef.current;
+
+    if (carousel && panel) {
+      carousel.style.height = `${panel.scrollHeight}px`;
+    }
+  }, [activeTab, tabs]);
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+
+    const isSecondPanel = el.scrollLeft > el.offsetWidth / 2;
+    const newTab = isSecondPanel ? "futuro" : "recentes";
+
+    if (newTab !== activeTabRef.current) {
+      scrollPositions.current[activeTabRef.current] = window.scrollY;
+      activeTabRef.current = newTab;
+
+      const panel = newTab === "recentes"
+        ? recentesPanelRef.current
+        : futuroPanelRef.current;
+      if (carouselRef.current && panel) {
+        carouselRef.current.style.height = `${panel.scrollHeight}px`;
+      }
+
+      if (stickyRef.current) {
+        const stickyTop = stickyRef.current.getBoundingClientRect().top + window.scrollY;
+        const saved = scrollPositions.current[newTab];
+        window.scrollTo({ top: Math.max(stickyTop, saved) });
+      }
+
+      setActiveTab(newTab);
+    }
+  };
+
+  const scrollToTab = (tab: Tab) => {
+    const el = carouselRef.current;
+    if (!el) return;
+
+    if (stickyRef.current) {
+      const stickyTop = stickyRef.current.getBoundingClientRect().top + window.scrollY;
+      const saved = scrollPositions.current[tab];
+      window.scrollTo({ top: Math.max(stickyTop, saved), behavior: "smooth" });
+    }
+
+    el.scrollTo({
+      left: tab === "recentes" ? 0 : el.offsetWidth,
+      behavior: "smooth",
+    });
+  };
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr + "T00:00:00");
-    return date.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+    return date.toLocaleDateString("pt-BR", {
+      day: "2-digit",
+      month: "short"
+    });
   };
 
   const formatCurrency = (valor: number) => {
-    return valor.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    return valor.toLocaleString("pt-BR", {
+      minimumFractionDigits: 2
+    });
   };
 
   const getCategoryIcon = (categoria: string) => {
@@ -147,7 +228,7 @@ export default function ExtratoCard() {
 
   return (
     <div className="extrato-card">
-      <div className="extrato-sticky">
+      <div ref={stickyRef} className="extrato-sticky">
         <div className="extrato-title">
           <h2>Lançamentos</h2>
         </div>
@@ -155,13 +236,13 @@ export default function ExtratoCard() {
         {!loading && !error && (
           <div className="extrato-tabs">
             <button
-              onClick={() => setActiveTab("recentes")}
+              onClick={() => scrollToTab("recentes")}
               className={`tab-btn ${activeTab === "recentes" ? "tab-btn-active" : ""}`}
             >
               Recentes
             </button>
             <button
-              onClick={() => setActiveTab("futuro")}
+              onClick={() => scrollToTab("futuro")}
               className={`tab-btn ${activeTab === "futuro" ? "tab-btn-active" : ""}`}
             >
               Futuros
@@ -180,36 +261,69 @@ export default function ExtratoCard() {
       )}
 
       {!error && !loading && (
-        <>
-          <div className="extrato-list">
-            {currentTab.items.length === 0 && <ExtratoEmpty />}
+        <div
+          ref={carouselRef}
+          className="extrato-carousel scrollbar-hide"
+          onScroll={handleCarouselScroll}
+        >
+          <div ref={recentesPanelRef} className="extrato-panel">
+            <div className="extrato-list">
+              {tabs.recentes.items.length === 0 && <ExtratoEmpty />}
 
-            {currentTab.items.map((item) => (
-              <div key={item.id} className="extrato-item">
-                <div className="item-icon">
-                  {getCategoryIcon(item.categoria)}
+              {tabs.recentes.items.map((item) => (
+                <div key={item.id} className="extrato-item">
+                  <div className="item-icon">
+                    {getCategoryIcon(item.categoria)}
+                  </div>
+                  <div className="item-info">
+                    <p className="item-descricao">{item.descricao}</p>
+                    <p className="item-data">
+                      {formatDate(item.data)} · {item.metodoPagamento}
+                    </p>
+                  </div>
+                  <span className={`item-valor ${item.tipo === "credito" ? "item-valor-credito" : "item-valor-debito"}`}>
+                    {item.tipo === "credito" ? "+" : "-"} R$ {formatCurrency(item.valor)}
+                  </span>
                 </div>
-                <div className="item-info">
-                  <p className="item-descricao">
-                    {item.descricao}
-                  </p>
-                  <p className="item-data">
-                    {formatDate(item.data)} · {item.metodoPagamento}
-                  </p>
-                </div>
-                <span className={`item-valor ${item.tipo === "credito" ? "item-valor-credito" : "item-valor-debito"}`}>
-                  {item.tipo === "credito" ? "+" : "-"} R$ {formatCurrency(item.valor)}
-                </span>
+              ))}
+            </div>
+
+            {tabs.recentes.hasMore && (
+              <div ref={activeTab === "recentes" ? sentinelRef : undefined} className="spinner-container">
+                <div className="spinner" />
               </div>
-            ))}
+            )}
           </div>
 
-          {currentTab.hasMore && (
-            <div ref={sentinelRef} className="spinner-container">
-              <div className="spinner" />
+          <div ref={futuroPanelRef} className="extrato-panel">
+            <div className="extrato-list">
+              {tabs.futuro.items.length === 0 && <ExtratoEmpty />}
+
+              {tabs.futuro.items.map((item) => (
+                <div key={item.id} className="extrato-item">
+                  <div className="item-icon">
+                    {getCategoryIcon(item.categoria)}
+                  </div>
+                  <div className="item-info">
+                    <p className="item-descricao">{item.descricao}</p>
+                    <p className="item-data">
+                      {formatDate(item.data)} · {item.metodoPagamento}
+                    </p>
+                  </div>
+                  <span className={`item-valor ${item.tipo === "credito" ? "item-valor-credito" : "item-valor-debito"}`}>
+                    {item.tipo === "credito" ? "+" : "-"} R$ {formatCurrency(item.valor)}
+                  </span>
+                </div>
+              ))}
             </div>
-          )}
-        </>
+
+            {tabs.futuro.hasMore && (
+              <div ref={activeTab === "futuro" ? sentinelRef : undefined} className="spinner-container">
+                <div className="spinner" />
+              </div>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
